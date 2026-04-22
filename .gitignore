@@ -146,3 +146,9 @@ cython_debug/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Project config (contains secrets)
+config.json
+
+# Uploaded media
+media/
