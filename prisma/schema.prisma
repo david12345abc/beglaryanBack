@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           Int     @id @default(autoincrement())
+  username     String  @unique
+  email        String  @default("")
+  firstName    String  @default("")
+  lastName     String  @default("")
+  role         String  @default("admin")
+  isActive     Boolean @default(true)
+  passwordHash String
+}
+
+model Page {
+  id       Int      @id @default(autoincrement())
+  slug     String   @unique
+  titleHy  String   @default("")
+  titleEn  String   @default("")
+  titleRu  String   @default("")
+  isActive Boolean  @default(true)
+  order    Int      @default(0)
+  blocks   Block[]
+}
+
+model Block {
+  id           Int     @id @default(autoincrement())
+  pageId       Int
+  type         String
+  order        Int     @default(0)
+  isActive     Boolean @default(true)
+  titleHy      String  @default("")
+  titleEn      String  @default("")
+  titleRu      String  @default("")
+  subtitleHy   String  @default("")
+  subtitleEn   String  @default("")
+  subtitleRu   String  @default("")
+  textHy       String  @default("")
+  textEn       String  @default("")
+  textRu       String  @default("")
+  buttonTextHy String  @default("")
+  buttonTextEn String  @default("")
+  buttonTextRu String  @default("")
+  buttonLink   String  @default("")
+  imagePath    String?
+  extra        String  @default("{}")
+  page         Page    @relation(fields: [pageId], references: [id], onDelete: Cascade)
+}
+
+model MenuItem {
+  id       Int     @id @default(autoincrement())
+  titleHy  String
+  titleEn  String  @default("")
+  titleRu  String  @default("")
+  link     String  @unique
+  order    Int     @default(0)
+  isActive Boolean @default(true)
+}
+
+model Service {
+  id            Int     @id @default(autoincrement())
+  titleHy       String
+  titleEn       String  @default("")
+  titleRu       String  @default("")
+  descriptionHy String  @default("")
+  descriptionEn String  @default("")
+  descriptionRu String  @default("")
+  imagePath     String?
+  link          String  @default("")
+  order         Int     @default(0)
+  isActive      Boolean @default(true)
+}
+
+model News {
+  id         Int      @id @default(autoincrement())
+  titleHy    String
+  titleEn    String   @default("")
+  titleRu    String   @default("")
+  contentHy  String   @default("")
+  contentEn  String   @default("")
+  contentRu  String   @default("")
+  imagePath  String?
+  publishedAt DateTime @default(now())
+  isActive   Boolean  @default(true)
+  order      Int      @default(0)
+}
+
+model Review {
+  id       Int     @id @default(autoincrement())
+  author   String
+  textHy   String
+  textEn   String  @default("")
+  textRu   String  @default("")
+  imagePath String?
+  order    Int     @default(0)
+  isActive Boolean @default(true)
+}
+
+model SiteSettings {
+  id           Int    @id
+  logoPath     String?
+  brandNameHy  String @default("ԲԵԳԼԱՐՅԱՆ")
+  brandNameEn  String @default("BEGLARYAN")
+  brandNameRu  String @default("БЕГЛАРЯН")
+  brandSubHy   String @default("ԲԺՇԿԱԿԱՆ ԿԵՆՏՐՈՆ")
+  brandSubEn   String @default("MEDICAL CENTER")
+  brandSubRu   String @default("МЕДИЦИНСКИЙ ЦЕНТР")
+  phone        String @default("")
+  email        String @default("")
+  addressHy    String @default("")
+  addressEn    String @default("")
+  addressRu    String @default("")
+  facebook     String @default("")
+  instagram    String @default("")
+  copyrightHy  String @default("© 2026 Բոլոր իրավունքները պաշտպանված են")
+  copyrightEn  String @default("© 2026 All rights reserved")
+  copyrightRu  String @default("© 2026 Все права защищены")
+}
